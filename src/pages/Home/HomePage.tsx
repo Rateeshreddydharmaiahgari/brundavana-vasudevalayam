@@ -25,7 +25,7 @@ import {
   fetchPublishedGallery,
 } from '@/services/templeService';
 import type { DarshanamCategory, Festival, GalleryItem, SevaService } from '@/types/database';
-import { formatDate, formatINR } from '@/utils/formatters';
+import { formatDate, formatINR, resolveAssetUrl } from '@/utils/formatters';
 
 export default function HomePage() {
   const { settings, timings } = useTemple();
@@ -63,7 +63,7 @@ export default function HomePage() {
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[82vh] flex items-center overflow-hidden bg-[#2D1B10]">
         <img
-          src={settings?.hero_image_url || '/images/hero-temple.jpg'}
+          src={resolveAssetUrl(settings?.hero_image_url, '/images/hero-temple.jpg')}
           alt={settings?.temple_name || 'Brundavana Vasudevalayam'}
           className="absolute inset-0 h-full w-full object-cover object-center scale-[1.01]"
         />
@@ -173,7 +173,7 @@ export default function HomePage() {
               <div className="relative">
                 <div className="absolute -inset-3 rounded-3xl border border-[#D5A34B]/35 -z-0 hidden sm:block" />
                 <img
-                  src={settings?.about_image_url || '/images/about-temple.jpg'}
+                  src={resolveAssetUrl(settings?.about_image_url, '/images/about-temple.jpg')}
                   alt="Brundavana Vasudevalayam Mandapam"
                   loading="lazy"
                   className="relative z-10 w-full h-[380px] sm:h-[440px] object-cover rounded-2xl shadow-xl"
@@ -233,7 +233,7 @@ export default function HomePage() {
                 >
                   <div className="relative h-44 overflow-hidden bg-[#2D1B10]">
                     <img
-                      src={seva.image_url || '/images/seva-pooja.jpg'}
+                      src={resolveAssetUrl(seva.image_url, '/images/seva-pooja.jpg')}
                       alt={seva.name}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
@@ -369,7 +369,7 @@ export default function HomePage() {
               >
                 <div className="relative h-48 overflow-hidden">
                   <img
-                    src={fest.image_url || '/images/festival-deepotsavam.jpg'}
+                    src={resolveAssetUrl(fest.image_url, '/images/festival-deepotsavam.jpg')}
                     alt={fest.title}
                     loading="lazy"
                     className="h-full w-full object-cover"
@@ -424,7 +424,7 @@ export default function HomePage() {
                 className="group relative overflow-hidden rounded-2xl border border-[#D5A34B]/25 aspect-[4/3] bg-[#2D1B10]"
               >
                 <img
-                  src={item.thumbnail_url || item.media_url}
+                  src={resolveAssetUrl(item.thumbnail_url || item.media_url, '/images/hero-temple.jpg')}
                   alt={item.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

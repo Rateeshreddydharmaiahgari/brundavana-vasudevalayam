@@ -6,7 +6,7 @@ import { uploadTempleImage } from '@/services/templeService';
 import { logAdminAction } from '@/services/auditService';
 import { LoadingSpinner } from '@/components/common/LoadingState';
 import type { Festival, TempleEvent } from '@/types/database';
-import { formatDate, getTodayISO, slugify } from '@/utils/formatters';
+import { formatDate, getTodayISO, resolveAssetUrl, slugify } from '@/utils/formatters';
 
 const EMPTY_FESTIVAL = {
   title: '',
@@ -384,7 +384,7 @@ export default function FestivalsModule() {
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <img
-                        src={f.image_url || '/images/festival-deepotsavam.jpg'}
+                        src={resolveAssetUrl(f.image_url, '/images/festival-deepotsavam.jpg')}
                         alt={f.title}
                         className="h-14 w-14 rounded-xl object-cover shrink-0"
                       />

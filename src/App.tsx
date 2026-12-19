@@ -42,7 +42,7 @@ export default function App() {
   return (
     <AuthProvider>
       <TempleProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <ScrollToTop />
           <Toaster
             position="top-right"

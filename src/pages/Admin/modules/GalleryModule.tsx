@@ -6,6 +6,7 @@ import { uploadTempleImage } from '@/services/templeService';
 import { logAdminAction } from '@/services/auditService';
 import { LoadingSpinner } from '@/components/common/LoadingState';
 import type { GalleryCategory, GalleryItem } from '@/types/database';
+import { resolveAssetUrl } from '@/utils/formatters';
 
 const EMPTY_GALLERY = {
   title: '',
@@ -283,7 +284,7 @@ export default function GalleryModule() {
               >
                 <div className="relative h-36 bg-[#2D1B10]">
                   <img
-                    src={item.thumbnail_url || item.media_url}
+                    src={resolveAssetUrl(item.thumbnail_url || item.media_url, '/images/hero-temple.jpg')}
                     alt={item.title}
                     className="h-full w-full object-cover"
                   />

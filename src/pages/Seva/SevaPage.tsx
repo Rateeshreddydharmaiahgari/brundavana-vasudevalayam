@@ -24,7 +24,13 @@ import { useTemple } from '@/context/TempleContext';
 import { createSevaBooking, fetchActiveSevas } from '@/services/templeService';
 import { submitBookingUpiUtr } from '@/services/paymentService';
 import type { SevaBooking, SevaService } from '@/types/database';
-import { formatDate, formatINR, getTodayISO, normalizeIndianPhone } from '@/utils/formatters';
+import {
+  formatDate,
+  formatINR,
+  getTodayISO,
+  normalizeIndianPhone,
+  resolveAssetUrl,
+} from '@/utils/formatters';
 
 export default function SevaPage() {
   const [searchParams] = useSearchParams();
@@ -213,7 +219,7 @@ export default function SevaPage() {
                 >
                   <div className="relative h-52 bg-[#2D1B10] overflow-hidden">
                     <img
-                      src={seva.image_url || '/images/seva-pooja.jpg'}
+                      src={resolveAssetUrl(seva.image_url, '/images/seva-pooja.jpg')}
                       alt={seva.name}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
@@ -687,7 +693,7 @@ export default function SevaPage() {
               <X className="h-4 w-4" />
             </button>
             <img
-              src={detailSeva.image_url || '/images/seva-pooja.jpg'}
+              src={resolveAssetUrl(detailSeva.image_url, '/images/seva-pooja.jpg')}
               alt={detailSeva.name}
               className="h-52 w-full object-cover"
             />

@@ -6,7 +6,7 @@ import { uploadTempleImage } from '@/services/templeService';
 import { logAdminAction } from '@/services/auditService';
 import { LoadingSpinner } from '@/components/common/LoadingState';
 import type { SevaService } from '@/types/database';
-import { formatINR, slugify } from '@/utils/formatters';
+import { formatINR, resolveAssetUrl, slugify } from '@/utils/formatters';
 
 const EMPTY_SEVA = {
   name: '',
@@ -318,7 +318,7 @@ export default function SevaModule() {
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <img
-                    src={item.image_url || '/images/seva-pooja.jpg'}
+                    src={resolveAssetUrl(item.image_url, '/images/seva-pooja.jpg')}
                     alt={item.name}
                     className="h-14 w-14 rounded-xl object-cover border border-[#D5A34B]/30 shrink-0"
                   />

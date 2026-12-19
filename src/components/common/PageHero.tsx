@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { resolveAssetUrl } from '@/utils/formatters';
 
 interface PageHeroProps {
   eyebrow: string;
@@ -16,7 +17,7 @@ export default function PageHero({
   return (
     <section className="relative overflow-hidden bg-[#2D1B10] text-[#FFF9ED]">
       <img
-        src={backgroundImage}
+        src={resolveAssetUrl(backgroundImage, '/images/about-temple.jpg')}
         alt=""
         className="absolute inset-0 h-full w-full object-cover opacity-35"
       />

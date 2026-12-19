@@ -4,6 +4,7 @@ import PageHero from '@/components/common/PageHero';
 import { CardSkeletonGrid, EmptyState } from '@/components/common/LoadingState';
 import { fetchPublishedGallery } from '@/services/templeService';
 import type { GalleryCategory, GalleryItem } from '@/types/database';
+import { resolveAssetUrl } from '@/utils/formatters';
 
 const CATEGORIES: Array<'All' | GalleryCategory> = [
   'All',
@@ -104,7 +105,7 @@ export default function GalleryPage() {
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#2D1B10]">
                     <img
-                      src={item.thumbnail_url || item.media_url}
+                      src={resolveAssetUrl(item.thumbnail_url || item.media_url, '/images/hero-temple.jpg')}
                       alt={item.title}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -187,7 +188,7 @@ export default function GalleryPage() {
               </div>
             ) : (
               <img
-                src={activeItem.media_url}
+                src={resolveAssetUrl(activeItem.media_url, '/images/hero-temple.jpg')}
                 alt={activeItem.title}
                 className="max-h-[75vh] w-auto rounded-2xl border border-[#D5A34B]/40 shadow-2xl object-contain"
               />

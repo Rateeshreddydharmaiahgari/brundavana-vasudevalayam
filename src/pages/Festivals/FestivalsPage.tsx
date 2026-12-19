@@ -5,7 +5,7 @@ import SectionHeader from '@/components/common/SectionHeader';
 import { CardSkeletonGrid, EmptyState } from '@/components/common/LoadingState';
 import { fetchPublishedEvents, fetchPublishedFestivals } from '@/services/templeService';
 import type { Festival, TempleEvent } from '@/types/database';
-import { formatDate } from '@/utils/formatters';
+import { formatDate, resolveAssetUrl } from '@/utils/formatters';
 
 export default function FestivalsPage() {
   const [festivals, setFestivals] = useState<Festival[]>([]);
@@ -90,7 +90,7 @@ export default function FestivalsPage() {
                 >
                   <div className="relative h-60 bg-[#2D1B10]">
                     <img
-                      src={fest.image_url || '/images/festival-deepotsavam.jpg'}
+                      src={resolveAssetUrl(fest.image_url, '/images/festival-deepotsavam.jpg')}
                       alt={fest.title}
                       loading="lazy"
                       className="h-full w-full object-cover"

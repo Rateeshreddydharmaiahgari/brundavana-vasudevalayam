@@ -115,7 +115,7 @@ export default function AdminLayout({
 
       <div className="p-3 border-t border-[#D5A34B]/20 space-y-1.5">
         <a
-          href="/"
+          href={import.meta.env.BASE_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#D5A34B]/35 px-3 py-2 text-xs font-medium text-[#D5A34B] hover:bg-[#D5A34B]/10 transition"

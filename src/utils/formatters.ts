@@ -98,6 +98,16 @@ export function exportToCSV(filename: string, rows: Record<string, unknown>[]): 
   URL.revokeObjectURL(url);
 }
 
+export function resolveAssetUrl(
+  url: string | null | undefined,
+  fallback = '/images/hero-temple.jpg',
+): string {
+  const src = (url || fallback).trim();
+  if (/^https?:\/\//i.test(src) || src.startsWith('data:')) return src;
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base.replace(/\/$/, '')}/${src.replace(/^\//, '')}`;
+}
+
 export const BOOKING_STATUS_STYLES: Record<string, string> = {
   pending: 'bg-amber-100 text-amber-900 border-amber-300',
   confirmed: 'bg-emerald-100 text-emerald-900 border-emerald-300',

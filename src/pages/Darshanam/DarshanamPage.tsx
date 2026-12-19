@@ -25,7 +25,13 @@ import {
 } from '@/services/templeService';
 import { submitBookingUpiUtr } from '@/services/paymentService';
 import type { DarshanamBooking, DarshanamCategory } from '@/types/database';
-import { formatDate, formatINR, getTodayISO, normalizeIndianPhone } from '@/utils/formatters';
+import {
+  formatDate,
+  formatINR,
+  getTodayISO,
+  normalizeIndianPhone,
+  resolveAssetUrl,
+} from '@/utils/formatters';
 
 const DEFAULT_SLOTS = [
   'Morning Slot 1 (07:00 AM – 09:00 AM)',
@@ -205,7 +211,7 @@ export default function DarshanamPage() {
                   >
                     <div className="relative h-48 bg-[#2D1B10]">
                       <img
-                        src={cat.image_url || '/images/temple-darshanam.jpg'}
+                        src={resolveAssetUrl(cat.image_url, '/images/temple-darshanam.jpg')}
                         alt={cat.name}
                         loading="lazy"
                         className="h-full w-full object-cover"

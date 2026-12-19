@@ -3,6 +3,7 @@ import { BookOpen, Compass, Eye, Sparkles, Building2, ArrowRight } from 'lucide-
 import PageHero from '@/components/common/PageHero';
 import SectionHeader from '@/components/common/SectionHeader';
 import { useTemple } from '@/context/TempleContext';
+import { resolveAssetUrl } from '@/utils/formatters';
 
 export default function AboutPage() {
   const { settings } = useTemple();
@@ -66,7 +67,7 @@ export default function AboutPage() {
             <div className="lg:col-span-5 space-y-6">
               <div className="overflow-hidden rounded-2xl border border-[#D5A34B]/30 shadow-lg">
                 <img
-                  src={settings?.about_image_url || '/images/about-temple.jpg'}
+                  src={resolveAssetUrl(settings?.about_image_url, '/images/about-temple.jpg')}
                   alt="Temple Mandapam"
                   className="w-full h-72 object-cover"
                 />
@@ -74,7 +75,7 @@ export default function AboutPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="overflow-hidden rounded-2xl border border-[#D5A34B]/30 shadow-md">
                   <img
-                    src="/images/temple-darshanam.jpg"
+                    src={resolveAssetUrl('/images/temple-darshanam.jpg')}
                     alt="Temple Sanctum Entrance"
                     loading="lazy"
                     className="w-full h-44 object-cover"
@@ -82,7 +83,7 @@ export default function AboutPage() {
                 </div>
                 <div className="overflow-hidden rounded-2xl border border-[#D5A34B]/30 shadow-md">
                   <img
-                    src="/images/festival-deepotsavam.jpg"
+                    src={resolveAssetUrl('/images/festival-deepotsavam.jpg')}
                     alt="Evening Lamp Illumination"
                     loading="lazy"
                     className="w-full h-44 object-cover"

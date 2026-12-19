@@ -55,7 +55,7 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
           </p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
             <a
-              href="/"
+              href={import.meta.env.BASE_URL}
               className="btn-outline-gold rounded-xl px-5 py-2.5 text-sm text-center"
             >
               Return to Website
