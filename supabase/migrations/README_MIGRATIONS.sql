@@ -1,0 +1,16 @@
+-- ============================================================================
+-- BRUNDAVANA VASUDEVALAYAM — Complete Supabase PostgreSQL Schema & RLS
+-- Applied live to Supabase project: rhmkpdjtpbfdbxxxlxmh
+-- Migrations applied:
+--   1. 001_initial_schema (16 tables + indexes + constraints)
+--   2. 002_functions_triggers_rls (triggers, server-side pricing/quota guards, RLS, temple-media storage bucket)
+--   3. 003_seed_initial_data (editable placeholders, initial Sevas, Darshanam with VIP disabled by default)
+--   4. 004_admin_stats_rpc (get_admin_dashboard_stats() admin-only RPC)
+--   5. 005_harden_function_privileges (REVOKE EXECUTE from public/anon on trigger & super_admin helpers)
+--   6. 006_guest_booking_rpcs (privacy-preserving guest booking RPCs without exposing anon SELECT)
+-- ============================================================================
+
+-- To grant the first Temple Super Administrator (run in Supabase SQL Editor):
+-- INSERT INTO public.admin_roles (user_id, role, is_active, notes)
+-- VALUES ('<USER-UUID-FROM-AUTH-USERS>', 'super_admin', true, 'Initial Temple Super Admin')
+-- ON CONFLICT (user_id) DO UPDATE SET role = 'super_admin', is_active = true;

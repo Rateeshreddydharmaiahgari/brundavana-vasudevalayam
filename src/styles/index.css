@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-temple-brown: #49301D;
+  --color-temple-dark: #2D1B10;
+  --color-temple-gold: #D5A34B;
+  --color-temple-muted-gold: #B88945;
+  --color-temple-cream: #FFF9ED;
+  --color-temple-cream-deep: #F6ECD7;
+  --color-temple-white: #FFFFFF;
+
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Poppins", system-ui, sans-serif;
+    background-color: #FFF9ED;
+    color: #2D1B10;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F6ECD7;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #B88945;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #49301D;
+  }
+}
+
+/* Luxury Temple Components & Accents */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #D5A34B 0%, #F2D086 50%, #B88945 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.temple-hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(45, 27, 16, 0.72) 0%,
+    rgba(73, 48, 29, 0.56) 45%,
+    rgba(45, 27, 16, 0.88) 100%
+  );
+}
+
+.temple-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(213, 163, 75, 0.25);
+  box-shadow: 0 10px 30px -12px rgba(45, 27, 16, 0.08);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.temple-card:hover {
+  border-color: rgba(213, 163, 75, 0.6);
+  box-shadow: 0 20px 40px -16px rgba(73, 48, 29, 0.16);
+}
+
+.btn-primary-gold {
+  background: linear-gradient(135deg, #D5A34B 0%, #B88945 100%);
+  color: #2D1B10;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 20px -6px rgba(213, 163, 75, 0.55);
+}
+
+.btn-primary-gold:hover {
+  background: linear-gradient(135deg, #E2B45E 0%, #C6964B 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px -6px rgba(213, 163, 75, 0.7);
+}
+
+.btn-primary-brown {
+  background: linear-gradient(135deg, #49301D 0%, #2D1B10 100%);
+  color: #FFF9ED;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px -8px rgba(45, 27, 16, 0.45);
+}
+
+.btn-primary-brown:hover {
+  background: linear-gradient(135deg, #5C3D25 0%, #3A2315 100%);
+  transform: translateY(-1px);
+}
+
+.btn-outline-gold {
+  border: 1.5px solid #D5A34B;
+  color: #49301D;
+  background-color: transparent;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-gold:hover {
+  background-color: rgba(213, 163, 75, 0.12);
+  border-color: #B88945;
+}
+
+.temple-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(184, 137, 69, 0.35);
+  background-color: #FFFFFF;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.925rem;
+  color: #2D1B10;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.temple-input:focus {
+  outline: none;
+  border-color: #D5A34B;
+  box-shadow: 0 0 0 3px rgba(213, 163, 75, 0.2);
+}
+
+.temple-pattern-bg {
+  background-image: radial-gradient(rgba(213, 163, 75, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}
